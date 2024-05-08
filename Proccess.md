@@ -11,4 +11,7 @@ Porting the handling of process from FreeBSD to OpenBSD (copying pkg/proc/native
     * Having kern.allowkmem=1 in /etc/sysctl.conf it is possible to run  `doas procmap -p 58464` where 58464 is a go process that will
       include in its output only one 
 
+          Start            End                 Size  Offset           rwxSeIpc  RWX  I/W/A Dev     Inode - File
           00000000014de000-00000000025f9fff   17520k 00000000012dd000 --x--Ip+ (rwx) 1/0/0 04:06 4069441 - /home -unknown-  [0xfffffd8192ba16c0]
+
+      that to us seems the memory address of the executable mapping
