@@ -9,9 +9,11 @@ Porting the handling of process from FreeBSD to OpenBSD (copying pkg/proc/native
   In OpenBSD we notice that:
     * /usr/include/sys/exec_elf.h  has the structure Elf64_Hdr with `Elf64_Addr»·e_entry;»·»·/* entry point */` 
     * Having kern.allowkmem=1 in /etc/sysctl.conf it is possible to run  `doas procmap -p 58464` where 58464 is a go process that will
-      include in its output only one 
+      include in its output only two mappings with rxwSeIPC --x--Ip+:
 
           Start            End                 Size  Offset           rwxSeIpc  RWX  I/W/A Dev     Inode - File
           00000000014de000-00000000025f9fff   17520k 00000000012dd000 --x--Ip+ (rwx) 1/0/0 04:06 4069441 - /home -unknown-  [0xfffffd8192ba16c0]
+          000000022d3d8000-000000022d3ddfff      24k 0000000000004000 --x--Ip+ (rwx) 1/0/0 04:03 1270325 - /usr/lib/libpthread.so.27.1 [0xfffffd826f99c3a8]
 
-      that to us seems the memory address of the executable mapping
+
+      and the first one seems to be the memory address of the executable mapping
